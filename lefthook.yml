@@ -4,16 +4,10 @@ commit-msg:
     commitlint:
       run: pnpm exec commitlint --edit {1}
 
-# Validate content before committing
+# Lint only the staged files; CI runs the full lint and type check
 pre-commit:
-  parallel: true
   commands:
     lint:
-      glob: '*'
-      run: pnpm exec eslint --fix --no-warn-ignored
+      glob: '*.{js,mjs,cjs,ts,tsx,json}'
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
       stage_fixed: true
-      priority: 1
-    check-types:
-      glob: '*.{ts,tsx}'
-      run: pnpm run check:types
-      priority: 2

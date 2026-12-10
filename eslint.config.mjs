@@ -57,6 +57,7 @@ export default antfu(
       'react-hooks-extra/no-unnecessary-use-prefix': 'off', // Disable the annoying use prefix rule
       'e18e/prefer-static-regex': 'off', // Regex perf micro-optimization, not worth the noise
       'next/no-img-element': 'off', // Allow <img> for dynamic URLs (e.g. presigned R2 URLs)
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off', // Suggests invalid v4 classes (leading-[1.04] -> leading-1.04)
       'perfectionist/sort-imports': [
         'error',
         {
