@@ -56,7 +56,6 @@ export const variants: Record<VariantId, VariantDef> = {
       'src/providers/ClerkProvider.tsx',
       'src/providers/ClerkProvider.test.tsx',
       'migrations',
-      'scripts/build.js',
     ],
     removePackages: ['@clerk/nextjs', '@clerk/localizations', 'svix'],
     scripts: {
@@ -67,8 +66,8 @@ export const variants: Record<VariantId, VariantDef> = {
         'db:push': 'supabase db push --remote',
         'db:reset': 'supabase db reset',
         'db:pull': 'drizzle-kit pull',
-        // Migrations are applied with `supabase db push`, not during the build
-        build: 'pnpm run build:next',
+        // The overlay's build script pushes migrations with the Supabase CLI on production deploys
+        build: 'node scripts/build.js',
       },
       remove: ['db:generate', 'db:migrate', 'db:studio'],
     },
@@ -100,6 +99,7 @@ export const variants: Record<VariantId, VariantDef> = {
           'src/libs/DB.ts',
           'src/models',
           'drizzle.config.ts',
+          'scripts/build.js',
           'supabase',
         ],
         packages: [
@@ -118,7 +118,7 @@ export const variants: Record<VariantId, VariantDef> = {
           'db:reset',
           'db:pull',
         ],
-        scriptReplacements: {},
+        scriptReplacements: { build: 'pnpm run build:next' },
       },
       auth: {
         paths: [

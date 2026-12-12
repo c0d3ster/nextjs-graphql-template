@@ -82,6 +82,11 @@ DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
    pnpm run db:push
    ```
 
+   After that, production deploys migrate themselves: on Vercel production, `pnpm run build` pushes pending migrations
+   through `SUPABASE_DB_URL` or `POSTGRES_URL_NON_POOLING` (session connection, port 5432) before building, and a failed
+   migration stops the deploy. Keep each migration compatible with the code already live, since it serves until the
+   build finishes.
+
    Set `NEXT_PUBLIC_SUPABASE_URL` (`https://<project-ref>.supabase.co`) and the keys from Dashboard → Project
    Settings → API Keys. For `DATABASE_URL`, use Dashboard → Connect: the transaction pooler (port 6543) at runtime,
    and the direct or session connection (port 5432) for `db:pull`.
