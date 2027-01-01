@@ -1,0 +1,6 @@
+{
+  "nextTaskNumber": 5,
+  "tasksCompleted": 0,
+  "tasksBlocked": 0,
+  "testCommand": "pnpm test"
+}
